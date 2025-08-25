@@ -1,0 +1,46 @@
+<!-- Search Bar -->
+<div class="container my-4 d-flex justify-content-center">
+  <input
+    type="text"
+    class="form-control me-2"
+    placeholder="Enter City"
+    [(ngModel)]="searchValue"
+    style="max-width: 300px"
+  />
+  <button class="btn btn-primary" (click)="GetData()">Search</button>
+</div>
+
+<!-- Current Weather Card -->
+<div *ngIf="location && weather" class="container-fluid bg-light py-5">
+  <div class="d-flex justify-content-center">
+    <div class="card shadow p-4 text-center" style="width: 100%; max-width: 400px">
+      <h2 class="card-title">{{ location.name }}, {{ location.country }}</h2>
+      <h6 class="card-subtitle mb-4 text-muted">{{ location.localtime }}</h6>
+
+      <div class="d-flex justify-content-center align-items-center mb-4">
+        <img [src]="'https:' + weather.condition.icon" alt="Weather icon" class="me-3" />
+        <p class="display-2 mb-0">{{ weather.temp_c }}°C</p>
+      </div>
+
+      <p class="mb-1"><strong>Condition:</strong> {{ weather.condition.text }}</p>
+      <p class="mb-1"><strong>Humidity:</strong> {{ weather.humidity }}%</p>
+      <p class="mb-0"><strong>Wind:</strong> {{ weather.wind_kph }} km/h</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7-Day Forecast -->
+<div class="container my-5" *ngIf="forecast.length">
+  <h3 class="mb-4 text-center">3-Day Forecast</h3>
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-3" *ngFor="let day of forecast">
+      <div class="card text-center shadow-sm p-3 h-100">
+        <h5 class="card-title">{{ day.date }}</h5>
+        <img [src]="'https:' + day.day.condition.icon" alt="Icon" class="my-2" />
+        <p class="mb-1">{{ day.day.condition.text }}</p>
+        <p class="mb-1"><strong>Max:</strong> {{ day.day.maxtemp_c }}°C</p>
+        <p class="mb-0"><strong>Min:</strong> {{ day.day.mintemp_c }}°C</p>
+      </div>
+    </div>
+  </div>
+</div>
